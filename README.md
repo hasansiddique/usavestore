@@ -22,3 +22,17 @@ npm run build
 ```
 
 The static site is written to the `out` folder and can be hosted on any static file host.
+
+## Cloudflare Workers
+
+This site is deployed as static assets on the `usavestore` Worker.
+
+```bash
+npm run deploy
+```
+
+Cloudflare build settings:
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Root directory: `/`
