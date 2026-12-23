@@ -14,15 +14,6 @@ export function Footer() {
             <a className="hover:text-white" href={store.phoneHref}>
               {store.phone}
             </a>
-            {" · "}
-            <a
-              className="hover:text-white"
-              href={store.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Facebook
-            </a>
           </p>
         </div>
       </div>

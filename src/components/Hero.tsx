@@ -40,21 +40,33 @@ export function Hero() {
         </div>
 
         <div className="hero-media relative">
-          <div className="overflow-hidden rounded-[2rem] border-4 border-brand bg-brand shadow-xl">
-            <Image
-              src="/storefront.jpg"
-              alt="Usave convenience store shop front on Nigel Rise"
-              width={640}
-              height={852}
-              className="h-[420px] w-full object-cover object-center sm:h-[500px]"
-              priority
-            />
+          <div className="overflow-hidden rounded-[2rem] border-4 border-brand bg-brand p-8 shadow-xl sm:p-10">
+            <div className="rounded-[1.5rem] bg-paper px-6 py-10 text-center">
+              <Image
+                src="/usave-logo.jpg"
+                alt="Usave Convenience Store logo"
+                width={180}
+                height={180}
+                className="mx-auto rounded-full border-4 border-white object-cover shadow-md ring-4 ring-brand/20"
+                priority
+              />
+              <p className="mt-6 font-display text-3xl text-ink">
+                {store.legalName}
+              </p>
+              <p className="mt-3 text-muted">
+                {store.address.line1}
+                <br />
+                {store.address.line2}
+                <br />
+                {store.address.postcode}
+              </p>
+            </div>
           </div>
           <div className="float-soft absolute -bottom-5 left-5 right-5 rounded-2xl bg-ink px-5 py-4 text-white shadow-lg sm:left-8 sm:right-auto">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
               Find us
             </p>
-            <p className="mt-1 font-display text-xl">Nigel Rise, Livingston</p>
+            <p className="mt-1 font-display text-xl">Cullen Road, East Kilbride</p>
             <p className="text-sm text-white/75">{store.address.postcode}</p>
           </div>
         </div>

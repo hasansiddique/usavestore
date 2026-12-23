@@ -29,7 +29,8 @@ export function Visit() {
               Opening hours
             </p>
             <h2 className="mt-3 font-display text-4xl text-ink">When we are open</h2>
-            <ul className="mt-8 divide-y divide-line">
+            <p className="mt-4 text-sm leading-6 text-muted">{store.hoursNote}</p>
+            <ul className="mt-6 divide-y divide-line">
               {store.hours.map((entry) => {
                 const isToday = today === entry.weekday;
                 return (
@@ -60,6 +61,8 @@ export function Visit() {
             </p>
             <h2 className="mt-3 font-display text-4xl">Visit {store.name}</h2>
             <address className="mt-6 not-italic text-lg leading-8 text-white/90">
+              {store.legalName}
+              <br />
               {store.address.line1}
               <br />
               {store.address.line2}
@@ -71,17 +74,6 @@ export function Visit() {
                 Phone:{" "}
                 <a className="underline decoration-brand underline-offset-4" href={store.phoneHref}>
                   {store.phone}
-                </a>
-              </p>
-              <p>
-                Facebook:{" "}
-                <a
-                  className="underline decoration-brand underline-offset-4"
-                  href={store.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Usave Livingston
                 </a>
               </p>
             </div>

@@ -1,6 +1,6 @@
-# uSave website
+# Usave Convenience Store website
 
-A static single-page website for the uSave convenience store, built with React and Next.js.
+A static single-page website for Usave Convenience Store at 4a Cullen Road, East Kilbride, Glasgow G75 0ET, built with React and Next.js.
 
 ## Getting started
 

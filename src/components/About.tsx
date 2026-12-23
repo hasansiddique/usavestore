@@ -15,9 +15,10 @@ export function About() {
         </Reveal>
         <Reveal delay={120} className="space-y-5 text-lg leading-8 text-muted">
           <p>
-            {store.name} is built around the neighbourhood in Livingston. Whether
-            you need milk on the way home, a cold drink after work, or food to go
-            before the day starts, the shop is set up for a quick and easy visit.
+            {store.legalName} is built around the neighbourhood in East Kilbride.
+            Whether you need milk on the way home, a cold drink after work, or
+            food to go before the day starts, the shop is set up for a quick and
+            easy visit.
           </p>
           <p>
             The windows are laid out the way regulars shop: grocery, milk and
