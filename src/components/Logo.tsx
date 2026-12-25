@@ -23,7 +23,7 @@ export function Logo({
         width={size}
         height={size}
         className="rounded-full border-2 border-white object-cover shadow-sm ring-2 ring-brand/20"
-        priority
+        preload
       />
       {showWordmark ? (
         <span>

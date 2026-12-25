@@ -4,15 +4,27 @@ import { store } from "@/data/store";
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(248,41,16,0.16),_transparent_40%),radial-gradient(circle_at_left,_rgba(20,20,20,0.05),_transparent_36%)]" />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
-        <div className="hero-copy">
+    <section id="top" className="relative isolate min-h-[88vh] overflow-hidden">
+      <Image
+        src="/images/hero-store.jpg"
+        alt="Warm evening light inside a neighbourhood convenience store"
+        fill
+        preload
+        fetchPriority="high"
+        sizes="100vw"
+        className="ken-burns object-cover"
+      />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,6,6,0.88)_0%,rgba(10,6,6,0.62)_48%,rgba(10,6,6,0.28)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,6,6,0.35)_0%,transparent_30%,rgba(10,6,6,0.78)_100%)]" />
+      <div className="film-grain" />
+
+      <div className="relative mx-auto flex min-h-[88vh] max-w-6xl items-end px-5 py-16 lg:items-center lg:py-24">
+        <div className="hero-copy max-w-2xl">
           <OpenBadge />
-          <h1 className="mt-5 font-display text-4xl leading-[1.05] text-ink sm:text-6xl">
+          <h1 className="mt-5 font-display text-4xl leading-[1.02] text-white sm:text-6xl lg:text-7xl">
             {store.tagline}
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-8 text-muted">
+          <p className="mt-5 max-w-xl text-lg leading-8 text-white/80">
             {store.description}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -23,52 +35,23 @@ export function Hero() {
               Visit Usave
             </a>
             <a
-              href={store.phoneHref}
-              className="btn-lift rounded-full border border-ink/10 bg-paper px-5 py-3 text-sm font-semibold text-ink hover:border-brand hover:text-brand"
+              href="#shop"
+              className="btn-lift rounded-full border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur hover:border-brand"
             >
-              Call {store.phone}
+              See the range
             </a>
           </div>
           <dl className="mt-10 grid gap-4 sm:grid-cols-3">
             {store.highlights.map((item) => (
-              <div key={item.label} className="rounded-2xl border border-line bg-paper p-4 shadow-sm">
+              <div
+                key={item.label}
+                className="rounded-2xl border border-white/10 bg-black/35 p-4 backdrop-blur-md"
+              >
                 <dt className="font-semibold text-brand">{item.label}</dt>
-                <dd className="mt-1 text-sm text-muted">{item.detail}</dd>
+                <dd className="mt-1 text-sm text-white/75">{item.detail}</dd>
               </div>
             ))}
           </dl>
-        </div>
-
-        <div className="hero-media relative">
-          <div className="overflow-hidden rounded-[2rem] border-4 border-brand bg-brand p-8 shadow-xl sm:p-10">
-            <div className="rounded-[1.5rem] bg-paper px-6 py-10 text-center">
-              <Image
-                src="/usave-logo.jpg"
-                alt="Usave Convenience Store logo"
-                width={180}
-                height={180}
-                className="mx-auto rounded-full border-4 border-white object-cover shadow-md ring-4 ring-brand/20"
-                priority
-              />
-              <p className="mt-6 font-display text-3xl text-ink">
-                {store.legalName}
-              </p>
-              <p className="mt-3 text-muted">
-                {store.address.line1}
-                <br />
-                {store.address.line2}
-                <br />
-                {store.address.postcode}
-              </p>
-            </div>
-          </div>
-          <div className="float-soft absolute -bottom-5 left-5 right-5 rounded-2xl bg-ink px-5 py-4 text-white shadow-lg sm:left-8 sm:right-auto">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
-              Find us
-            </p>
-            <p className="mt-1 font-display text-xl">Cullen Road, East Kilbride</p>
-            <p className="text-sm text-white/75">{store.address.postcode}</p>
-          </div>
         </div>
       </div>
     </section>

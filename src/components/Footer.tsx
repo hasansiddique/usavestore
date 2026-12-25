@@ -3,7 +3,7 @@ import { store } from "@/data/store";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-ink pt-10 pb-28 text-white md:pb-10">
+    <footer className="border-t border-white/10 bg-night pt-10 pb-28 text-white md:pb-10">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 sm:flex-row sm:items-center sm:justify-between">
         <Logo tone="dark" />
         <div className="text-sm text-white/70">
@@ -15,6 +15,7 @@ export function Footer() {
               {store.phone}
             </a>
           </p>
+          <p className="mt-2 max-w-sm text-xs leading-5 text-white/55">{store.alcoholNotice}</p>
         </div>
       </div>
     </footer>

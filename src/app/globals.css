@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fff8f7;
-  --foreground: #141414;
+  --background: #120c0b;
+  --foreground: #f7f1ee;
   --brand: #f82910;
   --brand-deep: #c9140a;
   --brand-dark: #8f1009;
@@ -14,11 +14,12 @@
   --color-brand: #f82910;
   --color-brand-deep: #c9140a;
   --color-brand-dark: #8f1009;
-  --color-blush: #fff1ef;
-  --color-paper: #ffffff;
-  --color-ink: #141414;
-  --color-muted: #5c5654;
-  --color-line: #f0d4cf;
+  --color-blush: #2a1614;
+  --color-paper: #1b1211;
+  --color-ink: #f7f1ee;
+  --color-muted: #cbb8b2;
+  --color-line: #3a2421;
+  --color-night: #0c0808;
   --font-sans: var(--font-outfit);
   --font-display: var(--font-archivo);
 }
@@ -42,6 +43,20 @@ body {
 :focus-visible {
   outline: 3px solid #f82910;
   outline-offset: 3px;
+}
+
+.film-grain {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
+}
+
+.ken-burns {
+  animation: ken-burns 22s ease-in-out infinite alternate;
 }
 
 .reveal {
@@ -97,8 +112,12 @@ body {
 
 .card-lift:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 30px rgba(200, 20, 10, 0.12);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
   border-color: #f82910;
+}
+
+.card-lift:hover img {
+  transform: scale(1.06);
 }
 
 @keyframes fade-up {
@@ -122,6 +141,15 @@ body {
   }
 }
 
+@keyframes ken-burns {
+  from {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.12) translate3d(-1.5%, -1%, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -131,8 +159,10 @@ body {
   .hero-copy > *,
   .hero-media,
   .float-soft,
+  .ken-burns,
   .btn-lift,
-  .card-lift {
+  .card-lift,
+  .card-lift img {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;

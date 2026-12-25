@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { MobileBar } from "@/components/MobileBar";
+import { Reviews } from "@/components/Reviews";
 import { Services } from "@/components/Services";
 import { Visit } from "@/components/Visit";
 
@@ -21,6 +22,7 @@ export default function Home() {
         <Hero />
         <About />
         <Categories />
+        <Reviews />
         <Services />
         <Visit />
       </main>

@@ -17,7 +17,7 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    const sections = ["top", "about", "shop", "services", "visit"]
+    const sections = ["top", "about", "shop", "reviews", "services", "visit"]
       .map((id) => document.getElementById(id))
       .filter((section): section is HTMLElement => Boolean(section));
 
@@ -48,13 +48,13 @@ export function Header() {
     <header
       className={`sticky top-0 z-50 border-b transition ${
         scrolled
-          ? "border-line bg-paper/95 shadow-md backdrop-blur-md"
-          : "border-transparent bg-paper/80 backdrop-blur-md"
+          ? "border-line bg-night/90 shadow-md backdrop-blur-md"
+          : "border-transparent bg-night/55 backdrop-blur-md"
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
         <a href="#top" className="rounded-full" aria-label={`${store.name} home`}>
-          <Logo />
+          <Logo tone="dark" />
         </a>
 
         <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
@@ -63,7 +63,7 @@ export function Header() {
               key={link.href}
               href={link.href}
               className={`text-sm font-semibold transition ${
-                active === link.href ? "text-brand" : "text-ink/75 hover:text-brand"
+                active === link.href ? "text-brand" : "text-white/75 hover:text-brand"
               }`}
             >
               {link.label}
@@ -79,7 +79,7 @@ export function Header() {
 
         <button
           type="button"
-          className="rounded-full border border-brand/30 px-3 py-2 text-sm font-semibold text-brand md:hidden"
+          className="rounded-full border border-brand/40 px-3 py-2 text-sm font-semibold text-brand md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((value) => !value)}
@@ -91,8 +91,8 @@ export function Header() {
       <div
         id="mobile-nav"
         inert={!open}
-        className={`overflow-hidden border-t border-line bg-paper transition-[max-height,opacity] duration-300 md:hidden ${
-          open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+        className={`overflow-hidden border-t border-line bg-night transition-[max-height,opacity] duration-300 md:hidden ${
+          open ? "max-h-[28rem] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
         <nav className="flex flex-col gap-1 px-5 py-4" aria-label="Mobile">
@@ -100,7 +100,7 @@ export function Header() {
             <a
               key={link.href}
               href={link.href}
-              className="rounded-xl px-3 py-3 text-base font-semibold text-ink hover:bg-blush hover:text-brand"
+              className="rounded-xl px-3 py-3 text-base font-semibold text-white hover:bg-blush hover:text-brand"
               onClick={(event) => {
                 event.preventDefault();
                 setOpen(false);

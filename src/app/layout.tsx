@@ -16,7 +16,7 @@ const archivo = Archivo_Black({
 export const metadata: Metadata = {
   title: "Usave Convenience Store | East Kilbride",
   description:
-    "Usave Convenience Store at 4a Cullen Road, East Kilbride, Glasgow G75 0ET. Groceries, milk and dairy, snacks, food to go, and everyday essentials.",
+    "Usave Convenience Store at 4a Cullen Road, East Kilbride, Glasgow G75 0ET. Groceries, milk and dairy, snacks, food to go, chilled drinks, alcohol, and everyday essentials.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
